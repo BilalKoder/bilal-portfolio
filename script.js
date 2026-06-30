@@ -203,6 +203,9 @@
     ["Azure", "infra"], ["Docker", "infra"], ["CI/CD", "infra"], ["Git", "infra"], ["REST APIs", "infra"],
     ["Python", "ai"], ["OpenAI", "ai"], ["LangGraph", "ai"], ["RAG", "ai"], ["AI Agents", "ai"],
     ["MCP", "ai"], ["Prompt Engineering", "ai"], ["Function Calling", "ai"],
+    ["Computer Vision", "ai"], ["Face Recognition", "ai"], ["OpenCV", "ai"], ["MediaPipe", "ai"],
+    ["OAuth2 / SSO", "integration"], ["Webhooks", "integration"], ["Stripe", "integration"], ["DocuSign", "integration"],
+    ["WhatsApp API", "integration"], ["SMS / Twilio", "integration"], ["Google Sheets API", "integration"], ["WordPress", "integration"],
   ];
   $("#pills").innerHTML = skills.map(([n, c]) =>
     `<span class="pill" data-cat="${c}"><i class="pdot"></i>${n}</span>`).join("");
@@ -272,6 +275,51 @@
       challenge: "LLMs hallucinate confidently — unacceptable for enterprise operational data.",
       lesson: "Ground every answer in retrieval, gate every action behind a tool, log everything.",
     },
+    {
+      cat: "AI · Health Tech", emoji: "🩺", title: "Vitalsy AI — Health Intelligence",
+      img: "assets/projects/vitalsy.svg",
+      desc: "An AI-driven health & fitness platform turning wearable, nutrition and sleep data into personalized, explainable insights.",
+      metrics: [["AI", "insights"], ["Wearable", "sync"], ["Building", "now"]],
+      stack: ["Python", "FastAPI", "OpenAI", "RAG", "Vue", "Redis"],
+      challenge: "Health advice has to be personal, explainable and safe — generic chatbot answers won't cut it.",
+      lesson: "Trust comes from grounding every recommendation in the user's own data, with the 'why' attached.",
+    },
+    {
+      cat: "Computer Vision · AI", emoji: "👁️", title: "Computer Vision Suite",
+      img: "assets/projects/vision.svg",
+      desc: "Real-time face recognition and hand sign-language detection — from camera frame to confident prediction in milliseconds.",
+      metrics: [["98%+", "accuracy"], ["21", "hand keypoints"], ["Real-time", "inference"]],
+      stack: ["Python", "OpenCV", "MediaPipe", "TensorFlow", "FastAPI"],
+      challenge: "Live video means tight latency budgets and graceful handling of bad lighting and partial frames.",
+      lesson: "Keypoint models beat raw pixels — track landmarks and the classifier gets dramatically simpler.",
+    },
+    {
+      cat: "FinTech · Billing", emoji: "💳", title: "Payments & Subscriptions Engine",
+      img: "assets/projects/payments.svg",
+      desc: "Multi-gateway billing with plans, recurring subscriptions, dunning, webhooks, DocuSign e-signatures and Abacus accounting sync.",
+      metrics: [["5+", "gateways"], ["~60%", "less manual invoicing"], ["Webhook", "driven"]],
+      stack: ["Laravel", "Stripe", "Hyperpay", "DocuSign", "Webhooks", "Abacus"],
+      challenge: "Recurring billing is unforgiving — a missed webhook or retry can silently break revenue.",
+      lesson: "Treat webhooks as the source of truth: idempotent handlers, signed payloads, full event logs.",
+    },
+    {
+      cat: "HR · Workforce", emoji: "📍", title: "Attendance + Geofencing",
+      img: "assets/projects/attendance.svg",
+      desc: "Location-validated check-in/out — staff can only clock in inside the office geofence, with live presence dashboards.",
+      metrics: [["GPS", "validated"], ["Geofence", "enforced"], ["Live", "dashboard"]],
+      stack: ["Laravel", "Vue", "MySQL", "Geolocation API"],
+      challenge: "GPS spoofing and fuzzy accuracy let people 'check in' from the parking lot — or their bed.",
+      lesson: "Validate accuracy radius server-side; never trust a coordinate the client hands you.",
+    },
+    {
+      cat: "Operations · Supply Chain", emoji: "📦", title: "Inventory + Procurement",
+      img: "assets/projects/inventory.svg",
+      desc: "Stock control with reorder thresholds that auto-generate purchase orders, vendor workflows and approval routing.",
+      metrics: [["Auto", "reorder"], ["PO", "integration"], ["Real-time", "stock value"]],
+      stack: ["Laravel", "Vue", "SQL Server", "REST"],
+      challenge: "Stockouts and over-ordering both cost money; manual PO creation was slow and error-prone.",
+      lesson: "Let thresholds do the watching — automate the PO draft, keep the human on approval.",
+    },
   ];
   $("#projects-grid").innerHTML = projects.map((p, i) => `
     <article class="project glass reveal" data-i="${i}">
@@ -292,13 +340,38 @@
         <div class="project__btns">
           <button class="mini-btn js-case">Case Study ↕</button>
           <a class="mini-btn" href="#contact">View Demo ↗</a>
-          <a class="mini-btn mini-btn--accent" href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="mini-btn mini-btn--accent" href="https://github.com/BilalKoder" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
       </div>
     </article>`).join("");
   $$(".project .js-case").forEach(b => b.addEventListener("click", e => {
     e.preventDefault(); b.closest(".project").classList.toggle("open");
   }));
+
+  // ---- integrations & capabilities ----
+  const caps = [
+    ["💳", "Payment Gateways", "Stripe, Hyperpay, PayPal, PayFast & Walle — plans, subscriptions & webhooks"],
+    ["✍️", "DocuSign", "E-signature envelopes with signed-document audit trails"],
+    ["📒", "Abacus Accounting", "Two-way invoice & ledger sync with accounting software"],
+    ["📊", "KPI Matrix Modules", "Scorecards, SLA monitoring & matrix-based reporting"],
+    ["👁️", "Computer Vision", "Face recognition & hand sign-language detection in real time"],
+    ["🔐", "Salto Smart Locks", "Keyless entry & remote access management APIs"],
+    ["🏨", "Hotel Spider", "Channel-manager / PMS integration for hospitality"],
+    ["🏢", "CAFM Systems", "Computer-aided facility management workflows"],
+    ["💬", "SMS & WhatsApp", "Twilio & WhatsApp Business notifications, OTP & alerts"],
+    ["🔌", "WordPress Plugins", "Custom plugins & headless WordPress integrations"],
+    ["🏃", "Health & Fitness Apps", "Wearable data, activity tracking & insights"],
+    ["🤖", "Vitalsy AI", "AI health-intelligence platform — building now"],
+    ["📑", "Google Sheets API", "Live spreadsheet sync as a lightweight backend"],
+    ["🔑", "OAuth2 / SSO", "Azure AD, OpenID Connect & third-party OAuth flows"],
+    ["📍", "Attendance + Geofencing", "Location-validated, spoof-resistant check-in/out"],
+    ["📦", "Inventory + PO", "Stock control with auto purchase-order generation"],
+  ];
+  $("#caps-grid").innerHTML = caps.map(c => `
+    <article class="cap glass reveal">
+      <span class="cap__ico">${c[0]}</span>
+      <div><h3 class="cap__title">${c[1]}</h3><p class="cap__desc">${c[2]}</p></div>
+    </article>`).join("");
 
   // ---- experience timeline ----
   const exp = [

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none" font-family="'JetBrains Mono',monospace">
+  <defs>
+    <linearGradient id="vtbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d0d1a"/><stop offset="1" stop-color="#0a0a12"/></linearGradient>
+    <linearGradient id="vtac" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a855f7"/></linearGradient>
+    <linearGradient id="vthr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#a855f7"/><stop offset="1" stop-color="#f0883e"/></linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#vtbg)"/>
+  <g opacity=".06" stroke="#fff"><path d="M0 90h800M0 180h800M0 270h800M0 360h800M0 450h800"/></g>
+  <circle cx="120" cy="90" r="20" fill="url(#vtac)"/><text x="120" y="98" text-anchor="middle" font-size="18">🩺</text>
+  <text x="152" y="84" fill="#fff" font-size="20" font-weight="700">Vitalsy AI</text>
+  <text x="152" y="104" fill="#22d3ee" font-size="12">Health intelligence · AI-driven insights</text>
+  <rect x="620" y="68" width="150" height="30" rx="15" fill="#a855f7" opacity=".16"/><circle cx="640" cy="83" r="4" fill="#a855f7"/><text x="652" y="87" fill="#c084fc" font-size="11">● building</text>
+
+  <!-- HR chart -->
+  <rect x="40" y="140" width="440" height="180" rx="16" fill="#fff" opacity=".045"/>
+  <text x="62" y="168" fill="#e9e9f2" font-size="13" font-weight="700">Heart Rate · Today</text>
+  <text x="400" y="168" fill="#f0883e" font-size="16" font-weight="700">72<tspan font-size="10" fill="#9a9ab0"> bpm</tspan></text>
+  <path d="M62 270 L100 250 L120 290 L135 200 L150 300 L168 250 L210 258 L250 240 L270 285 L285 195 L300 295 L318 250 L360 260 L400 244 L420 280 L435 210 L450 270" stroke="url(#vthr)" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+  <g opacity=".1" stroke="#fff"><path d="M62 300h388"/></g>
+
+  <!-- activity rings -->
+  <rect x="500" y="140" width="260" height="180" rx="16" fill="#fff" opacity=".045"/>
+  <text x="522" y="168" fill="#e9e9f2" font-size="13" font-weight="700">Daily Goals</text>
+  <g transform="translate(590,238)" fill="none" stroke-width="9" stroke-linecap="round">
+    <circle r="46" stroke="#22d3ee" stroke-opacity=".15"/><circle r="46" stroke="#22d3ee" stroke-dasharray="289" stroke-dashoffset="70" transform="rotate(-90)"/>
+    <circle r="34" stroke="#a855f7" stroke-opacity=".15"/><circle r="34" stroke="#a855f7" stroke-dasharray="214" stroke-dashoffset="40" transform="rotate(-90)"/>
+    <circle r="22" stroke="#f0883e" stroke-opacity=".15"/><circle r="22" stroke="#f0883e" stroke-dasharray="138" stroke-dashoffset="20" transform="rotate(-90)"/>
+  </g>
+  <g font-size="11" fill="#9a9ab0"><text x="660" y="210">● Steps 8.2k</text><text x="660" y="234">● Active 47m</text><text x="660" y="258">● Sleep 7.1h</text></g>
+
+  <!-- AI insight -->
+  <rect x="40" y="338" width="720" height="120" rx="16" fill="url(#vtac)" opacity=".12"/>
+  <rect x="40" y="338" width="720" height="120" rx="16" fill="none" stroke="#a855f7" stroke-opacity=".3"/>
+  <text x="64" y="372" font-size="16">🤖</text><text x="92" y="372" fill="#22d3ee" font-size="13" font-weight="700">AI Insight</text>
+  <text x="64" y="402" fill="#e9e9f2" font-size="12.5">Your resting HR dropped 4 bpm this week — recovery is trending up.</text>
+  <text x="64" y="424" fill="#9a9ab0" font-size="12">Suggestion: keep evening workouts; hydration was low on Tue &amp; Thu.</text>
+  <text x="64" y="446" fill="#62627a" font-size="10.5">Grounded in: wearables · nutrition log · sleep tracker</text>
+</svg>

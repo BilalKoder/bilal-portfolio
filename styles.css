@@ -223,6 +223,7 @@ a{color:inherit;text-decoration:none}
 .pill[data-cat="frontend"] .pdot{background:var(--blue)}
 .pill[data-cat="infra"] .pdot{background:#f0883e}
 .pill[data-cat="data"] .pdot{background:#7ee787}
+.pill[data-cat="integration"] .pdot{background:#f472b6}
 
 /* ---------------- Projects ---------------- */
 .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
@@ -251,6 +252,14 @@ a{color:inherit;text-decoration:none}
 .mini-btn{font-size:12.5px;padding:8px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--stroke);cursor:none;color:var(--text);transition:.2s;font-weight:600}
 .mini-btn:hover{border-color:var(--cyan);color:var(--cyan)}
 .mini-btn--accent{background:var(--grad-soft);border-color:var(--stroke-2)}
+
+/* ---------------- Integrations / capabilities ---------------- */
+.caps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cap{display:flex;gap:14px;align-items:flex-start;padding:20px 18px;transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
+.cap:hover{transform:translateY(-4px);border-color:var(--stroke-2);box-shadow:0 24px 60px -28px rgba(244,114,182,.4)}
+.cap__ico{font-size:26px;flex-shrink:0;width:46px;height:46px;display:grid;place-items:center;border-radius:13px;background:var(--grad-soft);border:1px solid var(--stroke)}
+.cap__title{font-size:15px;margin-bottom:4px}
+.cap__desc{font-size:12.5px;color:var(--muted);line-height:1.5}
 
 /* ---------------- Timeline ---------------- */
 .timeline{position:relative;padding-left:34px}

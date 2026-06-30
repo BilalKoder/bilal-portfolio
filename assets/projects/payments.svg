@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none" font-family="'JetBrains Mono',monospace">
+  <defs>
+    <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d0d1a"/><stop offset="1" stop-color="#0a0a12"/></linearGradient>
+    <linearGradient id="pac" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#pbg)"/>
+  <g opacity=".06" stroke="#fff"><path d="M0 80h800M0 160h800M0 240h800M0 320h800M0 400h800"/></g>
+  <text x="40" y="50" fill="#fff" font-size="20" font-weight="700">Payments &amp; Subscriptions</text>
+  <rect x="560" y="28" width="200" height="30" rx="15" fill="#28c840" opacity=".12"/><circle cx="580" cy="43" r="4" fill="#28c840"/><text x="592" y="47" fill="#7ef0a0" font-size="11">● recurring billing live</text>
+
+  <!-- plan card -->
+  <rect x="40" y="84" width="220" height="360" rx="16" fill="url(#pac)" opacity=".14"/>
+  <rect x="40" y="84" width="220" height="360" rx="16" fill="none" stroke="#a855f7" stroke-opacity=".3"/>
+  <text x="62" y="120" fill="#22d3ee" font-size="12" font-weight="700">PRO PLAN</text>
+  <text x="62" y="166" fill="#fff" font-size="36" font-weight="700">$49<tspan font-size="13" fill="#9a9ab0">/mo</tspan></text>
+  <g font-size="12" fill="#e9e9f2"><text x="62" y="210">✓ Unlimited seats</text><text x="62" y="240">✓ Webhooks &amp; API</text><text x="62" y="270">✓ Priority support</text><text x="62" y="300">✓ Custom invoicing</text></g>
+  <rect x="62" y="324" width="176" height="40" rx="11" fill="url(#pac)"/><text x="150" y="349" text-anchor="middle" fill="#0a0a12" font-size="13" font-weight="700">Subscribe</text>
+  <text x="62" y="396" fill="#62627a" font-size="10.5">Stripe · Hyperpay · PayPal</text>
+  <text x="62" y="414" fill="#62627a" font-size="10.5">PayFast · Walle</text>
+
+  <!-- webhook log -->
+  <rect x="282" y="84" width="478" height="220" rx="16" fill="#fff" opacity=".045"/>
+  <text x="304" y="112" fill="#e9e9f2" font-size="13" font-weight="700">⚡ Webhook Events</text>
+  <g font-size="11.5">
+    <text x="304" y="146" fill="#28c840">200</text><text x="346" y="146" fill="#e9e9f2">invoice.payment_succeeded</text><text x="690" y="146" fill="#62627a">2s ago</text>
+    <text x="304" y="176" fill="#28c840">200</text><text x="346" y="176" fill="#e9e9f2">customer.subscription.created</text><text x="690" y="176" fill="#62627a">1m</text>
+    <text x="304" y="206" fill="#28c840">200</text><text x="346" y="206" fill="#e9e9f2">plan.updated</text><text x="690" y="206" fill="#62627a">4m</text>
+    <text x="304" y="236" fill="#f0883e">retry</text><text x="346" y="236" fill="#e9e9f2">invoice.payment_failed → dunning</text><text x="690" y="236" fill="#62627a">8m</text>
+    <text x="304" y="266" fill="#28c840">200</text><text x="346" y="266" fill="#e9e9f2">checkout.session.completed</text><text x="690" y="266" fill="#62627a">12m</text>
+  </g>
+  <g opacity=".08" stroke="#fff"><path d="M304 156h456M304 186h456M304 216h456M304 246h456"/></g>
+
+  <!-- docusign + accounting -->
+  <rect x="282" y="320" width="232" height="124" rx="16" fill="#fff" opacity=".045"/>
+  <text x="304" y="350" fill="#e9e9f2" font-size="13" font-weight="700">✍️ DocuSign</text>
+  <rect x="304" y="364" width="188" height="30" rx="8" fill="#28c840" opacity=".15"/><text x="318" y="384" fill="#7ef0a0" font-size="11" font-weight="700">✓ Agreement signed &amp; sealed</text>
+  <text x="304" y="416" fill="#9a9ab0" font-size="11">Envelope #A-2231 · completed</text>
+  <text x="304" y="434" fill="#62627a" font-size="10">audit certificate stored</text>
+
+  <rect x="528" y="320" width="232" height="124" rx="16" fill="#fff" opacity=".045"/>
+  <text x="550" y="350" fill="#e9e9f2" font-size="13" font-weight="700">📒 Abacus Accounting</text>
+  <text x="550" y="382" fill="#22d3ee" font-size="11">↻ invoices synced</text>
+  <text x="550" y="404" fill="#e9e9f2" font-size="11">Ledger reconciled · 0 mismatches</text>
+  <text x="550" y="426" fill="#62627a" font-size="10">2-way sync · nightly</text>
+</svg>
