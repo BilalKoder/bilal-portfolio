@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#06060a" />
+  <title>Syed Bilal Ali — Senior Full Stack Engineer</title>
+  <meta name="description" content="Senior Full Stack Engineer specializing in Laravel, PHP, JavaScript, Agentic AI, Azure & Enterprise Systems. Building software that solves real business problems." />
+  <meta name="author" content="Syed Bilal Ali" />
+
+  <!-- Open Graph / SEO -->
+  <meta property="og:title" content="Syed Bilal Ali — Senior Full Stack Engineer" />
+  <meta property="og:description" content="Building enterprise software and AI agents. Laravel · PHP · Agentic AI · Azure." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ====================== LOADING SCREEN ====================== -->
+  <div id="loader" class="loader">
+    <div class="loader__inner">
+      <div class="loader__terminal">
+        <div class="terminal__bar">
+          <span class="dot dot--red"></span><span class="dot dot--yellow"></span><span class="dot dot--green"></span>
+          <span class="terminal__title">~/bilal — init.sh</span>
+        </div>
+        <div class="terminal__body" id="bootLog">
+          <p class="boot-line">👋 <span class="accent">Initializing Developer...</span></p>
+        </div>
+        <div class="loader__progress">
+          <div class="loader__bar"><span id="loaderFill"></span></div>
+          <div class="loader__pct"><span id="loaderPct">0</span>%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================== CUSTOM CURSOR ====================== -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ====================== BACKGROUND FX ====================== -->
+  <canvas id="particles" class="particles"></canvas>
+  <div class="blobs" aria-hidden="true">
+    <span class="blob blob--purple"></span>
+    <span class="blob blob--blue"></span>
+    <span class="blob blob--cyan"></span>
+  </div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <!-- ====================== SCROLL PROGRESS ====================== -->
+  <div class="scroll-progress"><span id="scrollBar"></span></div>
+
+  <!-- ====================== NAV ====================== -->
+  <header class="nav" id="nav">
+    <a href="#home" class="nav__brand magnetic">
+      <span class="brand-mark">SB</span>
+      <span class="brand-pulse"></span>
+    </a>
+    <nav class="nav__links">
+      <a href="#about" class="nav__link">About</a>
+      <a href="#skills" class="nav__link">Skills</a>
+      <a href="#projects" class="nav__link">Projects</a>
+      <a href="#experience" class="nav__link">Experience</a>
+      <a href="#ailab" class="nav__link">AI Lab</a>
+      <a href="#now" class="nav__link">Now</a>
+      <a href="#contact" class="nav__link">Contact</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="icon-btn magnetic" id="soundToggle" title="Toggle sound" aria-label="Toggle sound">
+        <span id="soundIcon">🔇</span>
+      </button>
+      <button class="icon-btn magnetic" id="paletteBtn" title="Command palette (Ctrl+K)" aria-label="Command palette">⌘K</button>
+      <a href="#contact" class="btn btn--ghost magnetic nav__hire">Hire me</a>
+    </div>
+    <button class="nav__burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </header>
+
+  <main>
+    <!-- ====================== HERO ====================== -->
+    <section id="home" class="hero section">
+      <div class="hero__inner">
+        <div class="badge availability magnetic">
+          <span class="badge__dot"></span> Available for exciting opportunities
+        </div>
+
+        <h1 class="hero__title">
+          <span class="hero__greet">Hi, I'm <span class="grad-text">Bilal.</span></span>
+        </h1>
+        <p class="hero__role">Senior Full&nbsp;Stack Engineer</p>
+        <p class="hero__type">
+          <span id="typed"></span><span class="caret">▋</span>
+        </p>
+        <p class="hero__sub">Building software that solves real business problems.</p>
+        <p class="hero__coffee">Currently turning coffee ☕ into enterprise software and AI&nbsp;agents.</p>
+
+        <div class="hero__cta">
+          <a href="#projects" class="btn btn--primary magnetic">View Projects <span>→</span></a>
+          <a href="assets/Syed_Bilal_Ali_Resume.pdf" class="btn btn--ghost magnetic" download>Download Resume ↓</a>
+          <a href="#contact" class="btn btn--neon magnetic">Let's Build Something Awesome 🚀</a>
+        </div>
+
+        <div class="hero__stats-mini">
+          <div><b>6+</b><span>Years</span></div>
+          <div><b>18+</b><span>Apps shipped</span></div>
+          <div><b>1000+</b><span>Units centralized</span></div>
+        </div>
+      </div>
+
+      <!-- Fake VS Code / Terminal window -->
+      <div class="hero__window glass tilt" id="codeWindow">
+        <div class="window__bar">
+          <span class="dot dot--red"></span><span class="dot dot--yellow"></span><span class="dot dot--green"></span>
+          <span class="window__tabs">
+            <span class="tab tab--active">developer.ts</span>
+            <span class="tab">agent.py</span>
+          </span>
+        </div>
+        <pre class="window__code"><code id="codeBlock"></code></pre>
+      </div>
+
+      <a href="#about" class="scroll-indicator" aria-label="Scroll">
+        <span class="mouse"><span></span></span>
+        <em>scroll</em>
+      </a>
+    </section>
+
+    <!-- ====================== ABOUT — STORY ====================== -->
+    <section id="about" class="section">
+      <div class="section__head reveal">
+        <span class="eyebrow">// 01 — the story so far</span>
+        <h2 class="section__title">From <span class="grad-text">first commit</span> to AI agents</h2>
+        <p class="section__lead">No paragraphs. Just the journey — one milestone at a time.</p>
+      </div>
+
+      <div class="story">
+        <article class="story-card glass reveal"><span class="story-icon">🧑‍💻</span><h3>Started with web development</h3><p>PHP, MySQL, and a stubborn refusal to give up on a centering div.</p></article>
+        <div class="story-arrow reveal">↓</div>
+        <article class="story-card glass reveal"><span class="story-icon">🏢</span><h3>Built enterprise systems</h3><p>Scalable platforms for tenants & landlords — 1,000+ rental units, one source of truth.</p></article>
+        <div class="story-arrow reveal">↓</div>
+        <article class="story-card glass reveal"><span class="story-icon">🛠️</span><h3>Worked on facility management</h3><p>Visitor management, meeting rooms, vehicle tracking, BIM/FM — the unglamorous software that keeps buildings alive.</p></article>
+        <div class="story-arrow reveal">↓</div>
+        <article class="story-card glass reveal"><span class="story-icon">🔐</span><h3>Integrated Azure AD</h3><p>OpenID Connect SSO for 500+ users. Support tickets down ~30%. Logins, finally boring.</p></article>
+        <div class="story-arrow reveal">↓</div>
+        <article class="story-card glass reveal"><span class="story-icon">🤖</span><h3>Building AI agents</h3><p>RAG, tool-calling, LangGraph orchestration — software that thinks before it acts.</p></article>
+        <div class="story-arrow reveal">↓</div>
+        <article class="story-card glass reveal"><span class="story-icon">🚀</span><h3>Learning cutting-edge AI every day</h3><p>Because the model you mastered yesterday shipped a new version this morning.</p></article>
+      </div>
+    </section>
+
+    <!-- ====================== SKILLS ====================== -->
+    <section id="skills" class="section">
+      <div class="section__head reveal">
+        <span class="eyebrow">// 02 — the toolbox</span>
+        <h2 class="section__title">Tech I <span class="grad-text">build with</span></h2>
+        <p class="section__lead">No progress bars. They lie anyway. Just the stack — drag your cursor through it.</p>
+      </div>
+      <div class="pills" id="pills"></div>
+    </section>
+
+    <!-- ====================== PROJECTS ====================== -->
+    <section id="projects" class="section">
+      <div class="section__head reveal">
+        <span class="eyebrow">// 03 — selected work</span>
+        <h2 class="section__title">Products, not <span class="grad-text">just pages</span></h2>
+        <p class="section__lead">Each one shipped to real users solving real, slightly-on-fire business problems.</p>
+      </div>
+      <div class="projects" id="projects-grid"></div>
+    </section>
+
+    <!-- ====================== EXPERIENCE ====================== -->
+    <section id="experience" class="section">
+      <div class="section__head reveal">
+        <span class="eyebrow">// 04 — the timeline</span>
+        <h2 class="section__title">Where I've <span class="grad-text">shipped</span></h2>
+        <p class="section__lead">Achievements over responsibilities — outcomes, not job descriptions.</p>
+      </div>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <!-- ====================== AI LAB ====================== -->
+    <section id="ailab" class="section">
+      <div class="section__head reveal">
+        <span class="eyebrow">// 05 — the playground</span>
+        <h2 class="section__title">🧠 AI <span class="grad-text">Playground</span></h2>
+        <p class="section__lead">Where experiments live before they become production features.</p>
+      </div>
+      <div class="ailab" id="ailab-grid"></div>
+    </section>
+
+    <!-- ====================== FUN STATS ====================== -->
+    <section id="stats" class="section">
+      <div class="section__head reveal">
+        <span class="eyebrow">// 06 — questionable metrics</span>
+        <h2 class="section__title">Developer <span class="grad-text">stats</span></h2>
+        <p class="section__lead">Scientifically inaccurate. Emotionally true.</p>
+      </div>
+      <div class="stats-grid" id="stats-grid"></div>
+    </section>
+
+    <!-- ====================== NOW ====================== -->
+    <section id="now" class="section">
+      <div class="section__head reveal">
+        <span class="eyebrow">// 07 — /now</span>
+        <h2 class="section__title">What I'm <span class="grad-text">up to now</span></h2>
+        <p class="section__lead">Inspired by Derek Sivers. A snapshot, updated <em id="nowDate"></em>.</p>
+      </div>
+      <div class="now-grid" id="now-grid"></div>
+    </section>
+
+    <!-- ====================== BLOG ====================== -->
+    <section id="blog" class="section">
+      <div class="section__head reveal">
+        <span class="eyebrow">// 08 — thoughts</span>
+        <h2 class="section__title">From the <span class="grad-text">/dev/blog</span></h2>
+        <p class="section__lead">Notes on AI, careers, remote work, and bugs that taught me things.</p>
+      </div>
+      <div class="blog-grid" id="blog-grid"></div>
+    </section>
+
+    <!-- ====================== CONTACT ====================== -->
+    <section id="contact" class="section contact">
+      <div class="contact__card glass reveal">
+        <h2 class="contact__title">Let's Build Something<br/><span class="grad-text">Amazing Together</span> 🚀</h2>
+        <p class="contact__lead">Hiring, collaborating, or just want to argue about tabs vs spaces? My inbox is open.</p>
+        <div class="contact__links">
+          <a href="mailto:bilalaly1122@gmail.com" class="contact-link magnetic"><span>📧</span> Email</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener" class="contact-link magnetic"><span>💼</span> LinkedIn</a>
+          <a href="https://github.com/" target="_blank" rel="noopener" class="contact-link magnetic"><span>💻</span> GitHub</a>
+          <a href="assets/Syed_Bilal_Ali_Resume.pdf" download class="contact-link magnetic"><span>📄</span> CV</a>
+        </div>
+        <p class="contact__joke">No recruiters were harmed in the making of this portfolio.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================== FOOTER ====================== -->
+  <footer class="footer">
+    <div class="footer__grid">
+      <div>
+        <p class="footer__brand grad-text">Syed Bilal Ali</p>
+        <p class="footer__tag">Compiles confidence. Debugs reality.</p>
+      </div>
+      <div class="footer__mottos">
+        <span>Works on my machine™</span>
+        <span>Powered by caffeine & Stack Overflow</span>
+        <span>Ctrl + S before every deployment</span>
+        <span>Turning impossible deadlines into production code since 2018</span>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span id="year"></span> Syed Bilal Ali — built with vanilla JS, zero frameworks, ∞ coffee.</span>
+      <span class="footer__hint">psst… try the <kbd>↑↑↓↓←→←→BA</kbd> &nbsp;•&nbsp; press <kbd>Ctrl/⌘ + K</kbd></span>
+    </div>
+  </footer>
+
+  <!-- ====================== EASTER EGG DOCK ====================== -->
+  <div class="egg-dock">
+    <button class="egg-btn magnetic" id="bugBtn" title="Found a bug?">🐛</button>
+    <button class="egg-btn magnetic" id="coffeeBtn" title="Refill?">☕</button>
+  </div>
+
+  <!-- ====================== AI ASSISTANT FLOATING BTN ====================== -->
+  <button class="ai-fab magnetic" id="aiFab" title="Ask BilalBot" aria-label="Open assistant">
+    <span class="ai-fab__core">🤖</span>
+    <span class="ai-fab__pulse"></span>
+  </button>
+
+  <!-- ====================== AI ASSISTANT PANEL ====================== -->
+  <div class="ai-panel glass" id="aiPanel" aria-hidden="true">
+    <div class="ai-panel__head">
+      <span><b>BilalBot</b> <small>· offline demo</small></span>
+      <button id="aiClose" class="icon-btn">✕</button>
+    </div>
+    <div class="ai-panel__log" id="aiLog"></div>
+    <form class="ai-panel__form" id="aiForm">
+      <input id="aiInput" type="text" placeholder="Ask: skills? experience? hire?" autocomplete="off" />
+      <button class="btn btn--primary" type="submit">→</button>
+    </form>
+  </div>
+
+  <!-- ====================== COMMAND PALETTE ====================== -->
+  <div class="palette" id="palette" aria-hidden="true">
+    <div class="palette__box glass">
+      <input id="paletteInput" type="text" placeholder="Type a command or jump to a section…" autocomplete="off" />
+      <ul id="paletteList" class="palette__list"></ul>
+      <div class="palette__foot"><kbd>↑↓</kbd> navigate <kbd>↵</kbd> select <kbd>esc</kbd> close</div>
+    </div>
+  </div>
+
+  <!-- ====================== TOAST ====================== -->
+  <div class="toast" id="toast" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

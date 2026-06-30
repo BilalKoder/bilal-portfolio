@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none" font-family="'JetBrains Mono',monospace">
+  <defs>
+    <linearGradient id="mbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d0d1a"/><stop offset="1" stop-color="#0a0a12"/></linearGradient>
+    <linearGradient id="mac" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#3b82f6"/></linearGradient>
+    <linearGradient id="mac2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#6366f1"/></linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#mbg)"/>
+  <text x="56" y="56" fill="#fff" font-size="20" font-weight="700">Meeting Rooms · Week 27</text>
+  <rect x="600" y="34" width="144" height="30" rx="15" fill="#22d3ee" opacity=".14"/>
+  <circle cx="620" cy="49" r="4" fill="#22d3ee"/><text x="632" y="53" fill="#22d3ee" font-size="11">Live availability</text>
+
+  <!-- time header -->
+  <g font-size="11" fill="#62627a"><text x="150" y="98">9</text><text x="240" y="98">10</text><text x="330" y="98">11</text><text x="420" y="98">12</text><text x="510" y="98">1</text><text x="600" y="98">2</text><text x="690" y="98">3</text></g>
+  <g opacity=".08" stroke="#fff"><path d="M150 108v330M240 108v330M330 108v330M420 108v330M510 108v330M600 108v330M690 108v330"/></g>
+
+  <!-- rows -->
+  <g font-size="12.5" fill="#e9e9f2">
+    <text x="40" y="140">Atlas</text><text x="40" y="200">Nova</text><text x="40" y="260">Orbit</text><text x="40" y="320">Pulse</text><text x="40" y="380">Vertex</text>
+  </g>
+  <g opacity=".05" fill="#fff"><rect x="120" y="118" width="660" height="44" rx="8"/><rect x="120" y="178" width="660" height="44" rx="8"/><rect x="120" y="238" width="660" height="44" rx="8"/><rect x="120" y="298" width="660" height="44" rx="8"/><rect x="120" y="358" width="660" height="44" rx="8"/></g>
+
+  <!-- bookings -->
+  <g rx="8">
+    <rect x="150" y="120" width="160" height="40" rx="9" fill="url(#mac)" opacity=".9"/><text x="166" y="145" fill="#06121a" font-size="11.5" font-weight="700">Standup · 9 ppl</text>
+    <rect x="420" y="120" width="160" height="40" rx="9" fill="url(#mac2)" opacity=".9"/><text x="436" y="145" fill="#0a0a12" font-size="11.5" font-weight="700">Design Review</text>
+    <rect x="240" y="180" width="180" height="40" rx="9" fill="url(#mac2)" opacity=".9"/><text x="256" y="205" fill="#0a0a12" font-size="11.5" font-weight="700">Client Demo</text>
+    <rect x="510" y="240" width="180" height="40" rx="9" fill="url(#mac)" opacity=".9"/><text x="526" y="265" fill="#06121a" font-size="11.5" font-weight="700">1:1 Sync</text>
+    <rect x="150" y="300" width="160" height="40" rx="9" fill="url(#mac2)" opacity=".9"/><text x="166" y="325" fill="#0a0a12" font-size="11.5" font-weight="700">Sprint Plan</text>
+    <rect x="420" y="360" width="270" height="40" rx="9" fill="url(#mac)" opacity=".9"/><text x="436" y="385" fill="#06121a" font-size="11.5" font-weight="700">All-Hands · 40 ppl</text>
+  </g>
+
+  <!-- footer status -->
+  <rect x="40" y="430" width="720" height="40" rx="12" fill="#fff" opacity=".04"/>
+  <circle cx="64" cy="450" r="5" fill="#28c840"/><text x="78" y="454" fill="#9a9ab0" font-size="11.5">3 rooms free now</text>
+  <circle cx="240" cy="450" r="5" fill="#f0883e"/><text x="254" y="454" fill="#9a9ab0" font-size="11.5">2 in use</text>
+  <text x="420" y="454" fill="#22d3ee" font-size="11.5">⚡ 0 double-bookings this week</text>
+</svg>
