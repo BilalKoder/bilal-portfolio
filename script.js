@@ -66,7 +66,7 @@
       ring.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%)`;
       requestAnimationFrame(loop);
     })();
-    const hov = "a,button,.pill,.project,.blog-card,.magnetic,input,.palette__list li";
+    const hov = "a,button,.pill,.project,.magnetic,input,.palette__list li";
     document.addEventListener("mouseover", e => { if (e.target.closest(hov)) ring.classList.add("is-hover"); });
     document.addEventListener("mouseout", e => { if (e.target.closest(hov)) ring.classList.remove("is-hover"); });
   }
@@ -452,21 +452,6 @@
     </article>`).join("");
   $("#nowDate").textContent = new Date().toLocaleDateString("en-GB", { month: "long", year: "numeric" });
 
-  // ---- blog ----
-  const blog = [
-    ["AI", "6 min", "Why your RAG pipeline lies (and how to make it stop)", "Retrieval quality is everything. Chunking, re-ranking, and the unglamorous evals nobody posts about."],
-    ["Career", "4 min", "From PHP to AI agents without a panic attack", "You don't throw away 6 years of backend instinct — you point it at a smarter compiler."],
-    ["Remote", "5 min", "Shipping enterprise software across 3 time zones", "Async-first, document everything, and protect the 2-hour overlap window like it's production."],
-    ["AI", "7 min", "Tool-calling: giving an LLM hands (responsibly)", "Every action behind a typed tool, every tool behind a guardrail. Logs or it didn't happen."],
-    ["Story", "3 min", "The bug that only happened on Fridays", "A timezone, a cron job, and a weekend deploy walk into production…"],
-    ["Azure", "6 min", "Azure AD SSO in a multi-tenant app, the sane way", "OpenID Connect, token validation, and the 30% drop in 'I can't log in' tickets."],
-  ];
-  $("#blog-grid").innerHTML = blog.map(b => `
-    <article class="blog-card glass reveal">
-      <div class="blog-meta"><span class="blog-tag">#${b[0]}</span><span>${b[1]} read</span></div>
-      <h3>${b[2]}</h3><p>${b[3]}</p>
-      <span class="blog-read">Read post →</span>
-    </article>`).join("");
   $("#year").textContent = new Date().getFullYear();
 
   // re-attach magnets/cursor for new dynamic .magnetic (none, but pills handled above)
