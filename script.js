@@ -321,8 +321,9 @@
       lesson: "Let thresholds do the watching — automate the PO draft, keep the human on approval.",
     },
   ];
-  $("#projects-grid").innerHTML = projects.map((p, i) => `
-    <article class="project glass reveal" data-i="${i}">
+  const FIRST_SHOWN = 4;
+  const projectCard = (p, i) => `
+    <article class="project glass reveal${i >= FIRST_SHOWN ? " project--extra" : ""}" data-i="${i}">
       <div class="project__shot">
         <span class="project__emoji">${p.emoji}</span>
         <img class="project__img" src="${p.img}" alt="${p.title} preview" loading="lazy" />
@@ -343,10 +344,57 @@
           <a class="mini-btn mini-btn--accent" href="https://github.com/BilalKoder" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
       </div>
-    </article>`).join("");
+    </article>`;
+
+  const extraCount = projects.length - FIRST_SHOWN;
+  const grid = $("#projects-grid");
+  grid.innerHTML =
+    projects.slice(0, FIRST_SHOWN).map((p, i) => projectCard(p, i)).join("") +
+    `<div class="projects-gate reveal" id="projectsGate">
+       <p class="projects-gate__q">Okay, that's 4 products… and honestly there are <b>${extraCount} more</b> already loaded below. 😅</p>
+       <p class="projects-gate__sub">Getting bored, or do you want the full tour?</p>
+       <div class="projects-gate__btns">
+         <button class="mini-btn mini-btn--accent" id="showMoreProjects">🤓 No no, show me everything</button>
+         <a class="mini-btn" href="#integrations">😴 I'm good, skip ahead →</a>
+       </div>
+     </div>` +
+    projects.slice(FIRST_SHOWN).map((p, i) => projectCard(p, i + FIRST_SHOWN)).join("");
+
+  $("#showMoreProjects")?.addEventListener("click", () => {
+    grid.classList.add("show-all");
+    grid.querySelectorAll(".project--extra").forEach(el => el.classList.add("is-in"));
+  });
+
   $$(".project .js-case").forEach(b => b.addEventListener("click", e => {
     e.preventDefault(); b.closest(".project").classList.toggle("open");
   }));
+
+  // ---- interstitial dev jokes ----
+  const jokes = [
+    `QA and I aren't enemies… we're two professionals who deeply disagree about whether that's a "bug." 🐛`,
+    `Still waiting for my manager to say <em>"I love you, king — without you this whole company would collapse."</em> So far it's been a solid "ok, good." 🫡`,
+    `It works on my machine. ™ Shipping it straight to prod. 🚀`,
+    `I don't always test my code — but when I do, I do it in production. 😎`,
+    `git commit -m "final" → "final-FINAL" → "final-for-real-this-time-v3". 🗂️`,
+    `My code doesn't have bugs. It ships with spontaneous, undocumented features. 📚`,
+    `Estimated: 2 hours. Actual: 2 hours + 3 days + one quiet existential crisis. ⏳`,
+    `Daily standup: yesterday I fought CSS, today I fight CSS, blockers — CSS. 🧱`,
+    `It's not a bug, it's a feature flag I forgot to turn off. 🚩`,
+    `Asked the AI to fix one bug. It fixed four and now I technically report to it. 🤖`,
+    `"Quick five-minute change." — famous last words, every release since 1843. ⏰`,
+    `99 little bugs in the code… patch one down… 127 little bugs in the code. 🎵`,
+  ];
+  $$("[data-joke]").forEach(box => {
+    const textEl = box.querySelector(".joke__text");
+    const btn = box.querySelector(".joke__btn");
+    let idx = (parseInt(box.dataset.joke, 10) || 0) % jokes.length;
+    textEl.innerHTML = jokes[idx];
+    btn && btn.addEventListener("click", () => {
+      idx = (idx + 1) % jokes.length;
+      textEl.innerHTML = jokes[idx];
+      textEl.classList.remove("swap"); void textEl.offsetWidth; textEl.classList.add("swap");
+    });
+  });
 
   // ---- integrations & capabilities ----
   const caps = [

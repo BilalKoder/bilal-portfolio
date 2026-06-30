@@ -265,6 +265,28 @@ a{color:inherit;text-decoration:none}
 .mini-btn:hover{border-color:var(--cyan);color:var(--cyan)}
 .mini-btn--accent{background:var(--grad-soft);border-color:var(--stroke-2)}
 
+/* "getting bored? skip" gate */
+.project--extra{display:none}
+.projects.show-all .project--extra{display:block}
+.projects-gate{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:30px 26px;border:1px dashed var(--stroke-2);border-radius:var(--r-lg);background:var(--grad-soft)}
+.projects.show-all .projects-gate{display:none}
+.projects-gate__q{font-family:"Space Grotesk";font-weight:700;font-size:clamp(17px,2.4vw,21px);max-width:520px}
+.projects-gate__q b{color:var(--cyan)}
+.projects-gate__sub{color:var(--muted);font-size:14px;margin-bottom:8px}
+.projects-gate__btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+
+/* ---------------- Interstitial dev jokes ---------------- */
+.joke{max-width:860px;margin:0 auto;padding:4px clamp(18px,4vw,40px) 0}
+.joke__box{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:15px 20px;border-radius:14px;border:1px solid var(--stroke);border-left:3px solid var(--purple);background:rgba(255,255,255,.03);backdrop-filter:blur(8px);transition:border-color .3s,box-shadow .3s}
+.joke__box:hover{border-left-color:var(--cyan);box-shadow:0 20px 50px -30px rgba(34,211,238,.5)}
+.joke__tag{font-family:"JetBrains Mono";font-size:12px;color:var(--faint);white-space:nowrap}
+.joke__text{flex:1;min-width:200px;font-size:15px;color:var(--text)}
+.joke__text em{color:var(--cyan);font-style:italic}
+.joke__btn{font-family:"JetBrains Mono";font-size:12.5px;font-weight:600;padding:7px 13px;border-radius:9px;background:var(--surface);border:1px solid var(--stroke);color:var(--cyan);cursor:none;white-space:nowrap;transition:transform .2s,border-color .2s}
+.joke__btn:hover{border-color:var(--cyan);transform:translateY(-1px)}
+.joke__text.swap{animation:jokeSwap .35s var(--ease)}
+@keyframes jokeSwap{0%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
+
 /* ---------------- Integrations / capabilities ---------------- */
 .caps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .cap{display:flex;gap:14px;align-items:flex-start;padding:20px 18px;transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
